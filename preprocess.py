@@ -59,11 +59,12 @@ def get_unified_tags(posts_with_metadata):
 
 def extract_metadata(post):
     template = '''
-    You are given a Linkdein post. You need to extract number of lines, language of the post and tags.
+    You are given a Linkdein post. You need to extract number of lines, language of the post,tags and writing tone.
     1. Return a valid JSON. No preamble.
-    2. JSON object should have exactly three keys: line_count, language and tags.
+    2. JSON object should have exactly four keys: line_count, language, tags and writing tone.
     3. tags is an array of text tags. Extract maximum two tags.
-    4. Language should be English or Sinhala
+    4. Categorize the tone of the post. Select the best match from: ["Professional", "Casual", "Educational", "Storytelling", "Controversial"].
+    5. Language should be English or Sinhala
     
     Here is the actual post on which you need to perform this task:
     {post}

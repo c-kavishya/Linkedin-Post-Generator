@@ -11,12 +11,12 @@ def get_length_str(length):
     if length == "Long":
         return "11 to 15 lines"
 
-def generate_post(length,language,tag):
-    prompt = get_prompt(length, language, tag)
+def generate_post(length,language,tag,tone):
+    prompt = get_prompt(length, language, tag, tone)
     response = llm.invoke(prompt)
     return response.content
 
-def get_prompt(length, language, tag):
+def get_prompt(length, language, tag, tone):
     length_str = get_length_str(length)
 
     prompt = f'''
@@ -25,11 +25,12 @@ def get_prompt(length, language, tag):
     1) Topic: {tag}
     2) Length: {length_str}
     3) Language: {language}
+    4) Tone: {tone}
     The script for the generated post should always be English.
     '''
 
 
-    examples = few_shot.get_filtered_posts(length, language, tag)
+    examples = few_shot.get_filtered_posts(length, language, tag, tone)
 
     if len(examples) > 0:
         prompt += "4) Use the writing style as per the following examples."
@@ -47,5 +48,5 @@ def get_prompt(length, language, tag):
 
 
 if __name__ == '__main__':
-    post = generate_post("Short", "English", "Motivation")
+    post = generate_post("Short", "English", "Motivation", "Professional")
     print(post)
